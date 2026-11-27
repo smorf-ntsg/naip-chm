@@ -4,7 +4,10 @@
 
 This repository contains the source code, trained model weights, and inference tools for **NAIP-CHM**, a project that generates a 0.6-meter resolution canopy height and structure model (CHM) for the contiguous United States using National Agriculture Imagery Program (NAIP) aerial imagery.
 
-**Explore the CONUS-wide product using our interactive Google Earth Engine App:**
+**Explore and download canopy height for every NAIP year (2007-2025) in the NAIP-CHM Explorer:**
+https://data.ntsg.umt.edu/naip-chm-v1/browse/
+
+The product described in the paper is also available as a Google Earth Engine App:
 https://naip-chm.projects.earthengine.app/view/naip-chm-a-conus-structure-model
 
 The repository provides:
@@ -25,8 +28,26 @@ The NAIP-CHM model utilizes a U-Net architecture with approximately 22 million p
 
 ## Data Access
 
-### 1. CONUS-wide CHM Product
-This repository supports the generation of a CONUS-wide Canopy Height Model dataset (24.82 TB).
+There are two archives of canopy height rasters, with different licenses. The license goes with the archive a file is taken from.
+
+| | NAIP-CHM v1 archive | Paper dataset |
+|---|---|---|
+| Coverage | Contiguous US, every NAIP year 2007-2025 | Contiguous US, mostly 2022 and 2023 |
+| Size | About 1.8 million rasters, 244 TB | 24.82 TB |
+| Status | Growing: new NAIP years are added | Frozen: the snapshot described in the paper |
+| License | CC BY 4.0 | MIT |
+| Address | https://data.ntsg.umt.edu/ | https://rangeland.ntsg.umt.edu/data/naip-chm/ |
+
+### 1. NAIP-CHM v1 Archive (all years)
+Made with the model in this repository. Cloud-Optimized GeoTIFFs with a STAC catalog, readable in place from Python, R, GDAL, QGIS and ArcGIS Pro.
+
+*   **Explorer:** https://data.ntsg.umt.edu/naip-chm-v1/browse/
+*   **Dataset page (catalog, code examples):** https://data.ntsg.umt.edu/stac/#/naip-chm-v1
+*   **Documentation:** https://data.ntsg.umt.edu/naip-chm-v1/README.txt
+*   **License:** CC BY 4.0, https://data.ntsg.umt.edu/naip-chm-v1/LICENSE.txt
+
+### 2. Paper Dataset (CONUS-wide CHM Product)
+This repository supports the generation of a CONUS-wide Canopy Height Model dataset (24.82 TB), the dataset described in the paper. License: MIT.
 
 **Google Earth Engine:**
 *   **Earth Engine Asset:** The dataset is available as an Earth Engine asset: `projects/naip-chm/assets/conus-structure-model`
@@ -40,7 +61,7 @@ The entire dataset is available for free download via HTTP.
 Users working with the data in Google Cloud can also access the data via the requester pay bucket (`gs://naip-chm-assets`).
 For detailed information, please refer to: `gs://naip-chm-assets/README`
 
-### 2. Inference Assets
+### 3. Inference Assets
 This repository includes the model weights, but static conditioning rasters must be downloaded separately to support local inference.
 
 *   **Model Weights:** Located at `model/model_20251016.pt`
@@ -50,10 +71,11 @@ This repository includes the model weights, but static conditioning rasters must
     ```
     This script will download the files to `data/conditioning_data/` and optionally download a sample NAIP DOQQ for testing.
 
-### 3. Training Dataset
+### 4. Training Dataset
 The training dataset is not included in this repository due to its size. It contains over 22 million image pairs.
 You can download the training data from the University of Montana Rangeland server:
 *   **URL:** https://rangeland.ntsg.umt.edu/data/rap/chm-naip/
+*   **License:** CC BY 4.0, with its own citation. See https://rangeland.ntsg.umt.edu/data/rap/chm-naip/README
 
 ## Installation
 
@@ -133,7 +155,7 @@ torchrun --nproc_per_node=2 scripts/train.py \
 
 ## Citation
 
-If you use this dataset or code in your research, please cite the following manuscript:
+If you use either dataset or the code in your research, please cite the following manuscript:
 
 > Morford, S. L., Allred, B. W., Coons, S. P., Marcozzi, A. A., McCord, S. E., Smith, J.T., & Naugle, D. E. 2026. A 0.6-meter resolution canopy height model for the contiguous United States. Sci Data. doi: https://doi.org/10.1038/s41597-026-07549-w
 
@@ -143,4 +165,7 @@ The version-of-record repository for the manuscript can be found at Zenodo: http
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+*   **Code, model weights and conditioning rasters:** MIT License. See the [LICENSE](LICENSE) file for details.
+*   **Paper dataset** (rangeland.ntsg.umt.edu, the Earth Engine asset and the Cloud Storage bucket): MIT License.
+*   **NAIP-CHM v1 archive** (data.ntsg.umt.edu): Creative Commons Attribution 4.0 (CC BY 4.0). See https://data.ntsg.umt.edu/naip-chm-v1/LICENSE.txt. To give credit, cite the manuscript above.
+*   **Training dataset** (rangeland.ntsg.umt.edu/data/rap/chm-naip): its own license, CC BY 4.0. See its [README](https://rangeland.ntsg.umt.edu/data/rap/chm-naip/README).
