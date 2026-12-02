@@ -33,7 +33,7 @@ There are two archives of canopy height rasters, with different licenses. The li
 | | NAIP-CHM v1 archive | Paper dataset |
 |---|---|---|
 | Coverage | Contiguous US, every NAIP year 2007-2025 | Contiguous US, mostly 2022 and 2023 |
-| Size | About 1.8 million rasters, 244 TB | 24.82 TB |
+| Size | About 1.85 million rasters, 245 TB | 24.82 TB |
 | Status | Growing: new NAIP years are added | Frozen: the snapshot described in the paper |
 | License | CC BY 4.0 | MIT |
 | Address | https://data.ntsg.umt.edu/ | https://rangeland.ntsg.umt.edu/data/naip-chm/ |
